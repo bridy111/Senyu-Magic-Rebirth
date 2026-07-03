@@ -1,0 +1,192 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; font-family: 'ZCOOL KuaiLe', cursive, sans-serif; }
+body { background: #0a0a1a; }
+
+.scene { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: none; opacity: 0; transition: opacity 400ms ease; }
+.scene.active { display: block; opacity: 1; }
+
+/* ===== 第1幕：启动封面页 ===== */
+#scene1 { background: linear-gradient(180deg, #0a0a1a 0%, #1a0a2e 100%); overflow: hidden; }
+.fog-layer { position: absolute; width: 200%; height: 200%; top: -50%; left: -50%; opacity: 0.15; animation: fogMove 20s linear infinite; pointer-events: none; }
+.fog-layer:nth-child(1) { background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.3) 0%, transparent 50%); animation-duration: 25s; }
+.fog-layer:nth-child(2) { background: radial-gradient(circle at 70% 60%, rgba(255,255,255,0.2) 0%, transparent 40%); animation-duration: 18s; animation-direction: reverse; }
+.fog-layer:nth-child(3) { background: radial-gradient(circle at 50% 80%, rgba(255,255,255,0.15) 0%, transparent 45%); animation-duration: 22s; }
+@keyframes fogMove { 0% { transform: translate(0,0); } 50% { transform: translate(10%,5%); } 100% { transform: translate(0,0); } }
+
+.dead-trees { position: absolute; bottom: 0; left: 0; width: 100%; height: 30%; pointer-events: none; }
+.stars { position: absolute; width: 100%; height: 100%; pointer-events: none; }
+.star { position: absolute; width: 3px; height: 3px; background: white; border-radius: 50%; animation: starFloat 4s ease-in-out infinite; }
+@keyframes starFloat { 0%,100% { opacity: 0.3; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-20px); } }
+
+.title-glow { position: absolute; top: 30%; left: 50%; transform: translateX(-50%); font-size: 48px; color: #ffd700; text-align: center; white-space: nowrap; pointer-events: none; }
+.subtitle { position: absolute; top: 45%; left: 50%; transform: translateX(-50%); font-size: 18px; color: #aaa; text-align: center; width: 80%; pointer-events: none; }
+
+.start-btn { position: absolute; bottom: 20%; left: 50%; transform: translateX(-50%); width: 140px; height: 140px; border-radius: 50%; background: radial-gradient(circle, rgba(255,215,0,0.3) 0%, transparent 70%); border: 2px solid rgba(255,215,0,0.5); color: #ffd700; font-size: 20px; cursor: pointer; animation: btnPulse 2s ease-in-out infinite; display: flex; align-items: center; justify-content: center; font-family: inherit; z-index: 10; pointer-events: auto !important; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+@keyframes btnPulse { 0%,100% { transform: translateX(-50%) scale(1); opacity: 0.8; } 50% { transform: translateX(-50%) scale(1.1); opacity: 1; } }
+
+/* ===== 第2幕：剧情引入页 ===== */
+#scene2 { background: #0d0d1a url('开头被入侵的森林.png') center/cover no-repeat; overflow: hidden; }
+.fog-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 40%; background: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, transparent 100%); pointer-events: none; }
+.fairy { position: absolute; top: 8%; right: 8%; width: 110px; height: 110px; object-fit: contain; animation: fairyFloat 3s ease-in-out infinite; filter: drop-shadow(0 0 12px rgba(180,220,180,0.8)); pointer-events: none; }
+@keyframes fairyFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+.story-text { position: absolute; top: 35%; left: 50%; transform: translateX(-50%); width: 80%; color: #ddd; font-size: 20px; line-height: 2; text-align: center; }
+.story-line { opacity: 0; transition: opacity 1s ease; margin-bottom: 20px; }
+.story-line.visible { opacity: 1; }
+.skip-btn { position: absolute; top: 20px; right: 20px; color: #888; background: none; border: 1px solid #888; padding: 8px 16px; border-radius: 20px; cursor: pointer; font-family: inherit; font-size: 14px; z-index: 10; pointer-events: auto !important; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+/* ===== 第3幕：关卡选择预告页 ===== */
+#scene3 { background: #281b48; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; gap: 0; }
+.level-title { position: relative; top: auto; left: auto; transform: none; font-size: 36px; color: #ffd020; margin-bottom: 30px; pointer-events: none; z-index: 10; text-shadow: none; }
+.level-board { position: relative; top: auto; left: auto; transform: none; width: 85vw; aspect-ratio: 1 / 0.78; max-width: 480px; height: auto; display: flex; justify-content: center; align-items: center; gap: 12vw; z-index: 1; }
+/* 灰色不规则形状画布用伪元素实现，不裁剪子元素 */
+.level-board::before { content: ""; position: absolute; inset: 0; background: #e6e6e6; clip-path: polygon(6% 2%, 94% 5%, 97% 20%, 95% 50%, 92% 75%, 86% 92%, 60% 97%, 35% 95%, 14% 89%, 6% 68%, 4% 28%); z-index: 0; }
+/* 灰色画布底部白色斑点 */
+.level-board::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 120px; background-image: radial-gradient(#fff 3px, transparent 3px); background-size: 22px 22px; opacity: 0.8; pointer-events: none; z-index: 0; clip-path: polygon(6% 2%, 94% 5%, 97% 20%, 95% 50%, 92% 75%, 86% 92%, 60% 97%, 35% 95%, 14% 89%, 6% 68%, 4% 28%); }
+/* 不再需要旧元素 */
+.torn-paper-bg { display: none; }
+.mystery-boxes { display: none; }
+.mystery-box { display: inline-block; width: 24%; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; pointer-events: auto !important; transition: transform 0.3s ease; transform-origin: center center; transform: scale(1); z-index: 2; }
+.mystery-box svg { width: 100%; height: 100%; display: block; pointer-events: none; }
+.mystery-box svg * { pointer-events: none; }
+.level-monster { position: absolute; right: 24px; bottom: 16px; width: 30%; height: auto; object-fit: contain; z-index: 3; pointer-events: none; }
+.challenge-btn { position: relative; bottom: auto; left: auto; transform: none; margin-top: 36px; width: 56vw; max-width: 280px; height: 70px; padding: 0; background: #ffd020; border: none; border-radius: 999px; color: #1a0a2e; font-size: 26px; font-weight: bold; cursor: pointer; font-family: inherit; box-shadow: none; z-index: 10; pointer-events: auto !important; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.challenge-btn:active { opacity: 0.8; }
+
+/* ===== 第4幕：拼图游戏 ===== */
+#scene4 { background: #ffcc44; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding-bottom: 90px; }
+.puzzle-header { position: relative; top: auto; left: auto; transform: none; width: 100%; text-align: center; color: #333; font-size: 20px; }
+.ref-card { position: relative; top: auto; left: auto; transform: none; width: 130px; height: 130px; border: 3px solid #333; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,0.15); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.ref-card img { width: 100%; height: 100%; object-fit: contain; }
+.puzzle-area { position: relative; top: auto; left: auto; transform: none; width: 320px; height: 320px; flex-shrink: 0; }
+.hole-grid { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: grid; grid-template-columns: repeat(6,1fr); grid-template-rows: repeat(6,1fr); z-index: 1; }
+.grid-hole { width: 26px; height: 26px; background: #e6a800; border-radius: 50%; margin: auto; border: 2px solid #cc8800; box-shadow: inset 0 2px 4px rgba(0,0,0,0.15); align-self: center; justify-self: center; }
+.drag-point-container { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 10; }
+.magnet-dot { position: absolute; width: 34px; height: 34px; background: radial-gradient(circle at 35% 35%, #4488ff, #0055dd); border-radius: 50%; cursor: grab; box-shadow: 0 3px 10px rgba(0,0,0,0.4), inset 0 -2px 4px rgba(0,0,0,0.2); touch-action: none; border: 2.5px solid #003399; transition: box-shadow 0.15s; }
+.magnet-dot:active { cursor: grabbing; box-shadow: 0 5px 16px rgba(0,0,0,0.5), inset 0 -2px 4px rgba(0,0,0,0.2); }
+.magnet-dot.snapped { background: radial-gradient(circle at 35% 35%, #44dd88, #00aa55); border-color: #008844; }
+.puzzle-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+.puzzle-btns { position: absolute; bottom: 25px; left: 50%; transform: translateX(-50%); display: flex; gap: 16px; }
+.puzzle-btn { padding: 12px 28px; background: #333; color: #fff; border: none; border-radius: 24px; font-size: 16px; cursor: pointer; font-family: inherit; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+.puzzle-btn:active { transform: scale(0.95); }
+@keyframes puzzleShake { 0%,100%{transform:translateX(-50%) translateX(0)} 20%{transform:translateX(-50%) translateX(-8px)} 40%{transform:translateX(-50%) translateX(8px)} 60%{transform:translateX(-50%) translateX(-5px)} 80%{transform:translateX(-50%) translateX(5px)} }
+.puzzle-area.shake { animation: puzzleShake 0.4s ease; }
+.modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); display: none; align-items: center; justify-content: center; z-index: 100; }
+.modal.show { display: flex; }
+.modal-content { background: linear-gradient(180deg, #2a1a4e, #1a0a2e); padding: 40px; border-radius: 20px; text-align: center; color: #ffd700; border: 2px solid #ffd700; }
+.modal-content h2 { font-size: 28px; margin-bottom: 20px; }
+.modal-content button { margin-top: 20px; padding: 12px 32px; background: #ffd700; color: #1a0a2e; border: none; border-radius: 20px; font-size: 18px; cursor: pointer; font-family: inherit; }
+
+/* ===== 第5幕：剧情过渡页 ===== */
+#scene5 { background: #0a1a0f; overflow: hidden; cursor: pointer; }
+.dark-fog { display: none; }
+.monster-shadow { position: absolute; opacity: 0.3; animation: monsterFloat 5s ease-in-out infinite; }
+@keyframes monsterFloat { 0%,100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-20px) rotate(5deg); } }
+.golden-light { position: absolute; width: 6px; height: 6px; background: #ffd700; border-radius: 50%; animation: lightTwinkle 2s ease-in-out infinite; }
+@keyframes lightTwinkle { 0%,100% { opacity: 0.3; } 50% { opacity: 1; } }
+.transition-text { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font-size: 26px; color: #ffd700; text-align: center; text-shadow: 0 0 20px rgba(255,215,0,0.5); animation: textPulse 2s ease-in-out infinite; }
+@keyframes textPulse { 0%,100% { opacity: 0.8; } 50% { opacity: 1; } }
+
+/* ===== 第6幕：戳怪兽游戏 ===== */
+#scene6 { background: #237257; overflow: hidden; cursor: none; }
+.back-btn { position: absolute; top: 15px; left: 15px; padding: 10px 20px; background: rgba(0,0,0,0.5); color: #fff; border: none; border-radius: 20px; font-size: 16px; cursor: pointer; font-family: inherit; z-index: 50; }
+.score-display { position: absolute; top: 15px; right: 15px; color: #ffd700; font-size: 22px; z-index: 50; }
+.game-area { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+.monster { position: absolute; width: 60px; height: 60px; cursor: pointer; animation: monsterRise 4s linear forwards; z-index: 10; }
+@keyframes monsterRise { 0% { transform: translateY(0) translateX(0); } 25% { transform: translateY(-25vh) translateX(-20px); } 50% { transform: translateY(-50vh) translateX(20px); } 75% { transform: translateY(-75vh) translateX(-15px); } 100% { transform: translateY(-100vh) translateX(10px); opacity: 0; } }
+.sword-cursor { position: fixed; width: 40px; height: 40px; pointer-events: none; z-index: 100; transform: translate(-50%,-50%) rotate(-45deg); }
+.sword-cursor img { width: 100%; height: 100%; object-fit: contain; }
+.hit-effect { position: absolute; width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle, rgba(255,215,0,0.8) 0%, transparent 70%); animation: hitExpand 0.3s ease-out forwards; pointer-events: none; z-index: 20; }
+@keyframes hitExpand { 0% { transform: scale(0.5); opacity: 1; } 100% { transform: scale(2); opacity: 0; } }
+
+/* ===== 第7幕：结局动画页 ===== */
+#scene7 { background: #0a2a1a; overflow: hidden; }
+.ending-video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+.ending-text { position: absolute; top: 30%; left: 50%; transform: translateX(-50%); font-size: 32px; color: #ffd700; text-align: center; text-shadow: 0 2px 0 #000, 0 0 20px rgba(0,0,0,0.6); z-index: 2; }
+
+/* ===== 第8幕：结尾分享页 ===== */
+#scene8 { background: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)), #000 url('复苏.png') center/cover no-repeat; overflow: hidden; }
+.holy-tree { position: absolute; bottom: 20%; left: 50%; transform: translateX(-50%); width: 200px; height: 300px; filter: drop-shadow(0 0 30px rgba(255,215,0,0.6)); }
+.end-title { position: absolute; top: 12%; left: 50%; transform: translateX(-50%); font-size: 64px; color: #ffd700; letter-spacing: 4px; white-space: nowrap; text-shadow: 0 0 15px rgba(255,215,0,0.6), 0 0 30px rgba(255,170,0,0.4); }
+.end-subtitle { position: absolute; top: 24%; left: 50%; transform: translateX(-50%); font-size: 24px; color: #fff; letter-spacing: 2px; text-shadow: 0 2px 0 rgba(0,0,0,0.8), 0 0 10px rgba(0,0,0,0.5); }
+.end-btns { position: absolute; bottom: 15%; left: 50%; transform: translateX(-50%); display: flex; gap: 30px; }
+.end-btn { padding: 16px 40px; background: linear-gradient(90deg, #ffd700, #ffaa00); border: none; border-radius: 30px; color: #1a0a2e; font-size: 20px; cursor: pointer; font-family: inherit; box-shadow: 0 0 20px rgba(255,215,0,0.4); }
+.end-fairy { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 180px; height: 180px; object-fit: contain; animation: fairyFloat 3s ease-in-out infinite; filter: drop-shadow(0 0 25px rgba(255,255,200,0.9)); }
+
+/* 移动端适配 */
+@media (max-width: 480px) {
+  /* 第1幕 */
+  .title-glow { font-size: 28px; white-space: normal; width: 90%; }
+  .subtitle { font-size: 14px; top: 42%; width: 90%; }
+  .start-btn { width: 110px; height: 110px; font-size: 17px; bottom: 15%; }
+
+  /* 第2幕 */
+  .story-text { font-size: 15px; line-height: 1.7; top: 32%; width: 92%; }
+  .story-line { margin-bottom: 14px; }
+  .fairy { width: 70px; height: 70px; top: 18%; right: 12%; }
+  .skip-btn { font-size: 12px; padding: 6px 12px; }
+
+  /* 第3幕 */
+  .level-title { font-size: 28px; margin-bottom: 20px; }
+  .level-board { width: 88vw; aspect-ratio: 1 / 0.75; gap: 10vw; }
+  .level-monster { right: 14px; bottom: 8px; width: 28%; }
+  .challenge-btn { margin-top: 24px; width: 60vw; height: 56px; font-size: 22px; }
+
+  /* 第4幕：拼图 */
+  .puzzle-header { font-size: 15px; top: auto; }
+  .ref-card { width: 90px; height: 90px; top: auto; border-width: 2px; }
+  .puzzle-area { width: 260px; height: 260px; top: auto; }
+  .grid-hole { width: 20px; height: 20px; border-width: 1.5px; }
+  .magnet-dot { width: 28px; height: 28px; border-width: 2px; }
+  .puzzle-btns { bottom: 15px; gap: 12px; }
+  .puzzle-btn { padding: 10px 22px; font-size: 14px; }
+  .modal-content { padding: 28px 20px; }
+  .modal-content h2 { font-size: 22px; }
+  .modal-content button { padding: 10px 26px; font-size: 15px; }
+
+  /* 第5幕 */
+  .transition-text { font-size: 19px; width: 85%; }
+
+  /* 第6幕：戳怪兽 */
+  .back-btn { padding: 8px 14px; font-size: 13px; top: 10px; left: 10px; }
+  .score-display { font-size: 18px; top: 10px; right: 10px; }
+  .monster { width: 50px; height: 50px; }
+  .sword-cursor { width: 50px; height: 50px; }
+
+  /* 第7幕 */
+  .ending-text { font-size: 22px; top: 25%; width: 85%; }
+
+  /* 第8幕 */
+  .end-title { font-size: 28px; }
+  .end-subtitle { font-size: 16px; top: 24%; }
+  .holy-tree { width: 150px; height: 220px; }
+  .end-btns { gap: 16px; bottom: 10%; }
+  .end-btn { padding: 12px 28px; font-size: 16px; }
+}
+
+/* 超小屏幕（<360px） */
+@media (max-width: 360px) {
+  .title-glow { font-size: 24px; }
+  .puzzle-area { width: 220px; height: 220px; top: auto; }
+  .ref-card { width: 75px; height: 75px; top: auto; }
+  .grid-hole { width: 16px; height: 16px; }
+  .magnet-dot { width: 24px; height: 24px; }
+  .puzzle-header { font-size: 13px; }
+}
+
+/* ===== 音乐控制按钮 ===== */
+.music-btn { position: fixed; left: 15px; bottom: 15px; width: 44px; height: 44px; border-radius: 50%; background: rgba(0,0,0,0.55); border: 1.5px solid rgba(255,255,255,0.25); color: #fff; cursor: pointer; z-index: 200; display: flex; align-items: center; justify-content: center; padding: 0; font-family: inherit; transition: opacity 0.3s, transform 0.2s, background 0.3s; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.music-btn:active { transform: scale(0.9); }
+.music-btn svg { width: 22px; height: 22px; }
+.music-btn.playing svg { animation: musicSpin 3s linear infinite; }
+.music-btn.playing { background: rgba(255,215,0,0.25); border-color: rgba(255,215,0,0.5); color: #ffd700; }
+.music-btn.paused { opacity: 0.5; }
+.music-btn.paused svg { animation: none; }
+@keyframes musicSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* 安全区域适配（刘海屏） */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .start-btn { bottom: calc(20% + env(safe-area-inset-bottom)); }
+  .puzzle-btns { bottom: calc(25px + env(safe-area-inset-bottom)); }
+  .end-btns { bottom: calc(15% + env(safe-area-inset-bottom)); }
+  .music-btn { bottom: calc(15px + env(safe-area-inset-bottom)); }
+}

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>拯救魔法森林</title>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 第1幕：启动封面页 -->
+<div class="scene active" id="scene1">
+  <div class="fog-layer"></div>
+  <div class="fog-layer"></div>
+  <div class="fog-layer"></div>
+  <svg class="dead-trees" viewBox="0 0 400 150" preserveAspectRatio="none">
+    <path d="M20,150 L25,100 L20,80 L30,90 L25,100 L35,60 L30,50 L40,65 L35,60 L45,30 L40,20 L50,35 L45,30 L55,10 L50,5 L60,15 L55,10 L65,40 L60,50 L70,80 L65,90 L75,120 L70,130 L80,150Z" fill="#0d0d1a"/>
+    <path d="M120,150 L125,110 L120,95 L130,105 L125,110 L135,75 L130,65 L140,80 L135,75 L145,45 L140,35 L150,50 L145,45 L155,20 L150,15 L160,25 L155,20 L165,55 L160,65 L170,95 L165,105 L175,130 L170,140 L180,150Z" fill="#0d0d1a"/>
+    <path d="M280,150 L285,105 L280,90 L290,100 L285,105 L295,70 L290,60 L300,75 L295,70 L305,40 L300,30 L310,45 L305,40 L315,15 L310,10 L320,20 L315,15 L325,50 L320,60 L330,90 L325,100 L335,125 L330,135 L340,150Z" fill="#0d0d1a"/>
+    <path d="M340,150 L345,115 L340,100 L350,110 L345,115 L355,80 L350,70 L360,85 L355,80 L365,50 L360,40 L370,55 L365,50 L375,25 L370,20 L380,30 L375,25 L385,60 L380,70 L390,100 L385,110 L395,135 L390,145 L400,150Z" fill="#0d0d1a"/>
+  </svg>
+  <div class="stars" id="stars1"></div>
+  <h1 class="title-glow">拯救魔法森林</h1>
+  <p class="subtitle">黑暗笼罩了这片森林，唯有你能唤醒魔法</p>
+  <button class="start-btn" id="startBtn">开启冒险</button>
+</div>
+
+<!-- 第2幕：剧情引入页 -->
+<div class="scene" id="scene2">
+  <div class="fog-overlay"></div>
+  <img class="fairy" src="战损版小精灵.png" alt="战损小精灵">
+  <svg style="position:absolute;bottom:0;left:0;width:100%;height:25%;" viewBox="0 0 400 100" preserveAspectRatio="none">
+    <path d="M0,100 L10,70 L5,60 L15,75 L10,70 L20,40 L15,30 L25,50 L20,40 L30,15 L25,10 L35,25 L30,15 L40,5 L35,2 L45,12 L40,5 L50,35 L45,45 L55,70 L50,80 L60,100Z" fill="#0d0d1a"/>
+    <path d="M100,100 L110,65 L105,55 L115,70 L110,65 L120,35 L115,25 L125,45 L120,35 L130,10 L125,5 L135,20 L130,10 L140,2 L135,0 L145,10 L140,2 L150,30 L145,40 L155,65 L150,75 L160,100Z" fill="#0d0d1a"/>
+    <path d="M250,100 L260,70 L255,60 L265,75 L260,70 L270,40 L265,30 L275,50 L270,40 L280,15 L275,10 L285,25 L280,15 L290,5 L285,2 L295,12 L290,5 L300,35 L295,45 L305,70 L300,80 L310,100Z" fill="#0d0d1a"/>
+    <path d="M320,100 L330,75 L325,65 L335,80 L330,75 L340,45 L335,35 L345,55 L340,45 L350,20 L345,15 L355,30 L350,20 L360,8 L355,5 L365,15 L360,8 L370,40 L365,50 L375,75 L370,85 L380,100Z" fill="#0d0d1a"/>
+  </svg>
+  <div class="story-text" id="storyText">
+    <div class="story-line">很久很久以前，魔法森林曾是世界上最美丽的地方。</div>
+    <div class="story-line">阳光穿透茂密的树冠，小精灵在花海中翩翩起舞。</div>
+    <div class="story-line">然而有一天，黑暗降临，黑雾吞噬了一切生机。</div>
+    <div class="story-line">森林在哭泣，唯有勇敢的守护者能唤醒沉睡的魔法...</div>
+  </div>
+  <button class="skip-btn" id="skipBtn">跳过</button>
+</div>
+
+<!-- 第3幕：关卡选择预告页 -->
+<div class="scene" id="scene3">
+  <h2 class="level-title">选择你的挑战</h2>
+  <div class="level-board">
+    <!-- 盲盒1 -->
+    <div class="mystery-box" onclick="boxClick(this)" ontouchstart="boxClick(this);event.preventDefault()">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <rect x="4" y="4" width="92" height="92" rx="5" fill="#d6a56b" stroke="#222222" stroke-width="3"/>
+        <path d="M34 7 L50 26 L66 7" fill="#f4d8bf" stroke="#222" stroke-width="2"/>
+        <circle cx="50" cy="51" r="17" fill="none" stroke="#ffffff" stroke-width="6"/>
+        <circle cx="50" cy="69" r="4" fill="#222"/>
+        <line x1="11" y1="74" x2="11" y2="89" stroke="#222" stroke-width="3"/>
+        <line x1="20" y1="74" x2="20" y2="89" stroke="#222" stroke-width="3"/>
+      </svg>
+    </div>
+    <!-- 盲盒2 -->
+    <div class="mystery-box" onclick="boxClick(this)" ontouchstart="boxClick(this);event.preventDefault()">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <rect x="4" y="4" width="92" height="92" rx="5" fill="#d6a56b" stroke="#222222" stroke-width="3"/>
+        <path d="M34 7 L50 26 L66 7" fill="#f4d8bf" stroke="#222" stroke-width="2"/>
+        <circle cx="50" cy="51" r="17" fill="none" stroke="#ffffff" stroke-width="6"/>
+        <circle cx="50" cy="69" r="4" fill="#222"/>
+        <line x1="11" y1="74" x2="11" y2="89" stroke="#222" stroke-width="3"/>
+        <line x1="20" y1="74" x2="20" y2="89" stroke="#222" stroke-width="3"/>
+      </svg>
+    </div>
+    <!-- 斧头怪 -->
+    <img class="level-monster" src="斧头怪.png" alt="">
+  </div>
+  <button class="challenge-btn" id="challengeBtn">开始游戏</button>
+</div>
+
+<!-- 第4幕：拼图游戏 -->
+<div class="scene" id="scene4">
+  <div class="puzzle-header">拖动蓝点，拼出魔法鱼的轮廓 🐟</div>
+  <div class="ref-card">
+    <img src="鱼.png" alt="参考图">
+  </div>
+  <div class="puzzle-area" id="puzzleArea">
+    <div class="hole-grid" id="holeGrid"></div>
+    <canvas class="puzzle-canvas" id="puzzleCanvas" width="320" height="320"></canvas>
+    <div class="drag-point-container" id="dragContainer"></div>
+  </div>
+  <div class="puzzle-btns">
+    <button class="puzzle-btn" onclick="resetPuzzle()">重置</button>
+    <button class="puzzle-btn" onclick="checkPuzzle()">检查</button>
+  </div>
+  <div class="modal" id="puzzleModal">
+    <div class="modal-content">
+      <h2>🎉 拼图完成！魔法鱼苏醒了！</h2>
+      <button onclick="closePuzzleModal()">继续冒险 →</button>
+    </div>
+  </div>
+</div>
+
+<!-- 第5幕：剧情过渡页 -->
+<div class="scene" id="scene5" onclick="goToScene(6)">
+  <div class="dark-fog" id="darkFog"></div>
+  <div class="monster-shadow" style="left:15%;top:40%;">
+    <img src="斧头怪_nobg.png" style="width:80px;height:80px;filter:brightness(0.2);" alt="">
+  </div>
+  <div class="monster-shadow" style="left:70%;top:30%;animation-delay:-2s;">
+    <img src="暗影.png" style="width:70px;height:70px;filter:brightness(0.2);" alt="">
+  </div>
+  <div class="monster-shadow" style="left:45%;top:55%;animation-delay:-3s;">
+    <img src="斧头怪_nobg.png" style="width:60px;height:60px;filter:brightness(0.15);" alt="">
+  </div>
+  <div id="goldenLights"></div>
+  <div class="transition-text">黑雾怪兽正在逼近！<br>拿起你的魔法剑，保卫森林！<br><span style="font-size:16px;color:#888;">点击屏幕继续</span></div>
+</div>
+
+<!-- 第6幕：戳怪兽游戏 -->
+<div class="scene" id="scene6">
+  <button class="back-btn" onclick="goToScene(3)" style="cursor:pointer;">返回</button>
+  <div class="score-display">得分：<span id="score">0</span>/100</div>
+  <div class="game-area" id="gameArea"></div>
+  <div class="sword-cursor" id="swordCursor"><img src="剑_nobg.png" alt=""></div>
+  <div class="modal" id="gameModal">
+    <div class="modal-content">
+      <h2>恭喜通关！黑雾消散了！</h2>
+      <button onclick="goToScene(7)">查看结局</button>
+    </div>
+  </div>
+</div>
+
+<!-- 第7幕：结局动画页 -->
+<div class="scene" id="scene7">
+  <video class="ending-video" id="endingVideo" src="森林变绿视频.mp4" autoplay muted playsinline></video>
+  <div class="ending-text">森林复苏了！<br>感谢你，勇敢的守护者！</div>
+</div>
+
+<!-- 第8幕：结尾分享页 -->
+<div class="scene" id="scene8">
+  <h2 class="end-title">魔法森林已复苏</h2>
+  <p class="end-subtitle">你成功守护了这片森林！</p>
+  <img class="end-fairy" src="精灵.png" alt="小精灵">
+
+  <div class="end-btns">
+    <button class="end-btn" onclick="goToScene(1)">重新挑战</button>
+    <button class="end-btn" onclick="shareResult()">分享成果</button>
+  </div>
+</div>
+
+<!-- 背景音乐（把mp3文件放在同目录下，修改script.js中的 bgMusic.src 路径即可） -->
+<audio id="bgMusic" loop preload="auto"></audio>
+
+<!-- 音乐控制按钮 -->
+<button class="music-btn paused" id="musicBtn" onclick="toggleMusic()" title="背景音乐">
+  <svg viewBox="0 0 24 24" fill="currentColor" id="musicIcon">
+    <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+  </svg>
+</button>
+
+<script src="script.js?v=2"></script>
+</body>
+</html>
